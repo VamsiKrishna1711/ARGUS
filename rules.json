@@ -1,0 +1,62 @@
+[
+  {
+    "id": "A101",
+    "title": "Office application started a shell",
+    "level": "high",
+    "parent": ["winword.exe", "excel.exe", "powerpnt.exe", "outlook.exe"],
+    "image": ["cmd.exe", "powershell.exe", "pwsh.exe", "wscript.exe"],
+    "event": "start",
+    "technique": "T1059",
+    "review": "Check the initiating document and whether an approved add-in launched the shell."
+  },
+  {
+    "id": "A102",
+    "title": "Shell with a public TCP peer",
+    "level": "medium",
+    "image": [
+      "powershell.exe",
+      "pwsh.exe",
+      "pwsh",
+      "bash",
+      "sh",
+      "zsh",
+      "cmd.exe"
+    ],
+    "event": "tcp",
+    "public": true,
+    "technique": "T1059",
+    "review": "Check whether the peer belongs to an approved service. A TCP peer alone does not establish connection direction."
+  },
+  {
+    "id": "A103",
+    "title": "Executable observed in temporary storage",
+    "level": "medium",
+    "event": "start",
+    "paths": [
+      "/tmp/",
+      "/var/tmp/",
+      "/dev/shm/",
+      "/appdata/local/temp/",
+      "/windows/temp/"
+    ],
+    "review": "Check the publisher and install history. Legitimate installers also use temporary storage."
+  },
+  {
+    "id": "A104",
+    "title": "Watched file changed",
+    "level": "medium",
+    "event": "file",
+    "review": "Compare the digests with your approved baseline. Confirm whether maintenance was scheduled."
+  },
+  {
+    "id": "A105",
+    "title": "Office shell followed by public TCP activity",
+    "level": "high",
+    "event": "tcp",
+    "public": true,
+    "after": "A101",
+    "seconds": 120,
+    "technique": "T1059",
+    "review": "Review both events and the parent lineage together. Confirm the destination and user intent before escalating."
+  }
+]
