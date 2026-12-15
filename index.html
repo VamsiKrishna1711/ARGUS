@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Argus — Endpoint observatory</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg
+            width="41"
+            height="36"
+            viewBox="0 0 44 36"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+          >
+            <path d="M2 18Q22 -9 42 18Q22 45 2 18Z" />
+            <ellipse
+              cx="22"
+              cy="18"
+              rx="9"
+              ry="13"
+              transform="rotate(36 22 18)"
+            />
+            <circle cx="22" cy="18" r="3.4" fill="currentColor" /></svg
+          >ARGUS
+        </div>
+        <span id="device">Local endpoint</span>
+        <button id="journal" title="Casebook" aria-label="Open casebook">
+          <i data-icon="book"></i><span>Casebook</span></button
+        ><button id="cmd">
+          <i data-icon="search"></i> Quick actions <kbd>Ctrl K</kbd></button
+        ><button
+          class="square"
+          id="motion"
+          title="Toggle motion"
+          aria-label="Toggle motion"
+        >
+          <i data-icon="wave"></i></button
+        ><button id="account" title="Sensor details">…</button>
+      </div>
+    </header>
+    <main>
+      <div id="hero">
+        <canvas
+          id="field"
+          aria-label="Interactive process landscape. Each bright point represents a visible process."
+        ></canvas>
+        <div class="intro">
+          <div class="line">
+            <span id="badge">Starting</span><span id="clock"></span>
+          </div>
+          <h1>Endpoint pulse</h1>
+          <div id="summary">Waiting for the local sensor…</div>
+          <div class="line controls">
+            <button id="freeze"><i data-icon="pause"></i> Freeze view</button
+            ><button id="details"><i data-icon="settings"></i> Sensor</button>
+          </div>
+        </div>
+        <div id="caption">Process field　/　Hover to inspect</div>
+      </div>
+      <div id="notice" role="status"></div>
+      <div id="metrics"></div>
+      <div id="scrub" hidden>
+        <label for="track">Replay</label
+        ><input type="range" min="0" max="0" value="0" id="track" /><output
+          id="stamp"
+        ></output
+        ><button id="now">Live ↗</button>
+      </div>
+      <div class="tools">
+        <nav id="nav"></nav>
+        <div class="search">
+          <i data-icon="search"></i
+          ><input
+            id="query"
+            placeholder="Filter this view"
+            aria-label="Filter this view"
+          /><kbd>/</kbd>
+        </div>
+        <button
+          class="square"
+          id="save"
+          title="Export filtered rows"
+          aria-label="Export filtered rows"
+        >
+          <i data-icon="download"></i>
+        </button>
+      </div>
+      <div id="table"></div>
+      <div id="foot"></div>
+    </main>
+    <dialog id="drawer">
+      <div class="top">
+        <span id="label"></span
+        ><button class="square close" aria-label="Close">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <dialog id="palette">
+      <input
+        id="command"
+        placeholder="Where do you want to go?"
+        aria-label="Find action"
+      />
+      <div id="choices"></div>
+    </dialog>
+  </body>
+</html>
