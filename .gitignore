@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.sqlite*
+*.jsonl
+argus-case*.json
+example-watch.txt
+argus-*.json
+*.db
+.env*
+*.log
+*.evtx
